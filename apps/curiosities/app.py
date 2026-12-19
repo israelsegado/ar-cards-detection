@@ -2,19 +2,20 @@ import numpy as np
 import cv2 as cv
 #import cvzone
 from time import perf_counter
-from apps.shared.detection.camera import Camera
+from apps.shared.detection.camera import Camera 
+from apps.shared.utils.paths import PHOTOS_DIR
 
 colores = {
     "azul": {       
         "rangos": [ ([110, 50, 50], [130, 255, 255]) ],
         "color": (255, 0, 0),
-        "src_img": "../imagen_azul.jpeg"
+        "src_img": PHOTOS_DIR / "imagen_azul.jpeg"
     },
     "rojo": {
         "rangos": [ ([0, 100, 100], [10, 255, 255]),
                     ([170, 100, 100], [179, 255, 255]) ],
         "color": (0, 0, 255),
-        "src_img": "../imagen_roja.png"
+        "src_img": PHOTOS_DIR / "imagen_roja.png"
     },
 }
 
@@ -64,20 +65,22 @@ def detection(mask, min_area = 20000):
 
 
 def read_image(img_src):
-    reading = cv.imread(img_src)
+    reading = cv.imread(str(img_src))
 
     if reading is None:
         raise SystemExit("No se pudo leer la imagen: revisa la ruta")
 
-    ancho_frame = Camera.width()
+    alto_orig, ancho_orig = reading.shape[:2]
 
-    alto_orig, ancho_orig = reading.shape[:2]      # shape: primero alto, luego ancho
+    ancho_nuevo = ancho_orig // 4
+    escala = ancho_nuevo / ancho_orig
+    alto_nuevo = int(alto_orig * escala)
 
-    ancho_nuevo = ancho_frame // 4                # el ancho que quieres para la foto
-    escala = ancho_nuevo / ancho_orig             # regla de tres
-    alto_nuevo = int(alto_orig * escala)          # el alto se deduce de la propia foto
-
-    image_resize = cv.resize(reading, (ancho_nuevo, alto_nuevo), interpolation=cv.INTER_AREA)
+    image_resize = cv.resize(
+        reading,
+        (ancho_nuevo, alto_nuevo),
+        interpolation=cv.INTER_AREA
+    )
 
     return image_resize
 
@@ -127,17 +130,36 @@ def main():
             if activo is not None:
                 if activo in detecciones:
                     ultima_vez_activo = detected
-
                     img_ej_res = read_image(colores[activo]["src_img"])
 
                 elif detected - ultima_vez_activo > no_shapes_secs:
                     activo = None
 
-                alto_f, ancho_f = img_ej_res.shape[:2]
-                margen = 20
-                y1, x1 = margen, margen
-                y2, x2 = y1 + alto_f, x1 + ancho_f
-                frame[y1:y2, x1:x2] = img_ej_res
+                if activo is not None:
+                    margen = 20
+
+                    alto_frame, ancho_frame = frame.shape[:2]
+                    alto_orig, ancho_orig = img_ej_res.shape[:2]
+
+                    # Calculamos el factor de escala para que quepa en el frame
+                    escala = min(
+                        (ancho_frame - 2 * margen) / ancho_orig,
+                        (alto_frame - 2 * margen) / alto_orig
+                    )
+
+                    ancho_nuevo = int(ancho_orig * escala)
+                    alto_nuevo = int(alto_orig * escala)
+
+                    img_ej_res = cv.resize(
+                        img_ej_res,
+                        (ancho_nuevo, alto_nuevo),
+                        interpolation=cv.INTER_AREA
+                    )
+
+                    y1, x1 = margen, margen
+                    y2, x2 = y1 + alto_nuevo, x1 + ancho_nuevo
+
+                    frame[y1:y2, x1:x2] = img_ej_res
 
             #print(inicios)
 
