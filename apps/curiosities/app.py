@@ -2,8 +2,7 @@ import numpy as np
 import cv2 as cv
 #import cvzone
 from time import perf_counter
-
-cap = cv.VideoCapture(0)
+from apps.shared.detection.camera import Camera
 
 colores = {
     "azul": {       
@@ -62,10 +61,7 @@ def detection(mask, min_area = 20000):
         "contorno": cnt,
     }
 
-inicios = {}
-activo = None
-confirm_secs = no_shapes_secs = 1
-ultima_vez_activo = 0
+
 
 def read_image(img_src):
     reading = cv.imread(img_src)
@@ -73,7 +69,7 @@ def read_image(img_src):
     if reading is None:
         raise SystemExit("No se pudo leer la imagen: revisa la ruta")
 
-    ancho_frame = int(cap.get(cv.CAP_PROP_FRAME_WIDTH))
+    ancho_frame = Camera.width()
 
     alto_orig, ancho_orig = reading.shape[:2]      # shape: primero alto, luego ancho
 
@@ -85,64 +81,71 @@ def read_image(img_src):
 
     return image_resize
 
-while True:
-    success, img = cap.read()
-    if not success:
-        break
-
-    imgHSV = cv.cvtColor(img, cv.COLOR_BGR2HSV)
-
-    detecciones = {} 
-    for nombre, color in colores.items():
-        mask = build_mask(imgHSV, color)
-        d = detection(mask)
-        if d is not None:
-            detecciones[nombre] = d
-            cv.drawContours(image=img, contours=[d["caja"]], contourIdx=-1, thickness=3, color=colores[nombre]["color"])
-
-    confirmados = {}
-    detected = perf_counter()
-    for nombre, dicc in detecciones.items():
-        if nombre not in inicios:
-            inicios[nombre] = detected
-
-        transcurrido = detected - inicios[nombre]
-        #print(len(detecciones))
-
-        if transcurrido > confirm_secs:
-            confirmados[nombre] = dicc["area"]
-
-    if confirmados:
-        activo = max(confirmados, key=confirmados.get)
-
-        print(activo)
-
-    for nombre in list(inicios):
-        if nombre not in detecciones:
-            del inicios[nombre]
-
-    if activo is not None:
-        if activo in detecciones:
-            ultima_vez_activo = detected
-
-            img_ej_res = read_image(colores[activo]["src_img"])
-
-        elif detected - ultima_vez_activo > no_shapes_secs:
-            activo = None
-
-        alto_f, ancho_f = img_ej_res.shape[:2]
-        margen = 20
-        y1, x1 = margen, margen
-        y2, x2 = y1 + alto_f, x1 + ancho_f
-        img[y1:y2, x1:x2] = img_ej_res
-
-    #print(inicios)
 
 
-    cv.imshow("imagen", img)
+def main():
+    inicios = {}
+    activo = None
+    confirm_secs = no_shapes_secs = 1
+    ultima_vez_activo = 0
+    with Camera() as camera:
+        while True:
+            frame = camera.read()
+            if frame is None:
+                break
+            imgHSV = cv.cvtColor(frame, cv.COLOR_BGR2HSV)
 
-    if cv.waitKey(1) & 0xFF == ord('q'):
-        break
+            detecciones = {} 
+            for nombre, color in colores.items():
+                mask = build_mask(imgHSV, color)
+                d = detection(mask)
+                if d is not None:
+                    detecciones[nombre] = d
+                    cv.drawContours(image=frame, contours=[d["caja"]], contourIdx=-1, thickness=3, color=colores[nombre]["color"])
 
-cap.release()
-cv.destroyAllWindows()
+            confirmados = {}
+            detected = perf_counter()
+            for nombre, dicc in detecciones.items():
+                if nombre not in inicios:
+                    inicios[nombre] = detected
+
+                transcurrido = detected - inicios[nombre]
+                #print(len(detecciones))
+
+                if transcurrido > confirm_secs:
+                    confirmados[nombre] = dicc["area"]
+
+            if confirmados:
+                activo = max(confirmados, key=confirmados.get)
+
+                print(activo)
+
+            for nombre in list(inicios):
+                if nombre not in detecciones:
+                    del inicios[nombre]
+
+            if activo is not None:
+                if activo in detecciones:
+                    ultima_vez_activo = detected
+
+                    img_ej_res = read_image(colores[activo]["src_img"])
+
+                elif detected - ultima_vez_activo > no_shapes_secs:
+                    activo = None
+
+                alto_f, ancho_f = img_ej_res.shape[:2]
+                margen = 20
+                y1, x1 = margen, margen
+                y2, x2 = y1 + alto_f, x1 + ancho_f
+                frame[y1:y2, x1:x2] = img_ej_res
+
+            #print(inicios)
+
+
+            cv.imshow("imagen", frame)
+
+            if cv.waitKey(1) & 0xFF == ord('q'):
+                break
+
+        camera.release()
+        cv.destroyAllWindows()
