@@ -1,0 +1,9 @@
+{
+    "1": {
+        "category": "rocks",
+        "items": [
+            {"title": "gold", "photo": "gold.png", "fact": "example fact of gold"},
+            {"title": "silver", "photo": "silver.png", "fact": "example fact of silver"}
+        ]
+    }
+}
