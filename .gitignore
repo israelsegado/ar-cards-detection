@@ -2,6 +2,3 @@ data
 .venv
 venv
 __pycache__
-
-#provisional
-sample_data
