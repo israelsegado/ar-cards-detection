@@ -1,0 +1,32 @@
+name: cards-build
+
+on:
+    push:
+        branches: [main, feature/exe]
+    workflow_dispatch:
+
+jobs:
+    windows:
+        runs-on: windows-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: astral-sh/setup-uv@v10.3.3
+
+            - name: Install dependecies
+              run: uv sync --locked
+
+            - name: Build executable
+              run: uv run pyinstaller packaging/cards.spec
+
+            - name: Copy sample data
+              shell: bash
+              run: cp -r sample_data dist/cards/
+
+            - name: Selftest
+              shell: bash
+              run: ./dist/cards/cards.exe --selftest
+
+            - uses: actions/upload-artifact@v7
+              with:
+                name: cards-windows
+                path: dist/cards/
