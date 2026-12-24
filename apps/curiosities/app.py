@@ -9,7 +9,7 @@ colores = {
     "azul": {       
         "rangos": [ ([110, 50, 50], [130, 255, 255]) ],
         "color": (255, 0, 0),
-        "src_img": SAMPLE_PHOTOS_DIR / "gold.jpeg"
+        "src_img": SAMPLE_PHOTOS_DIR / "gold.png"
     },
     "rojo": {
         "rangos": [ ([0, 100, 100], [10, 255, 255]),
