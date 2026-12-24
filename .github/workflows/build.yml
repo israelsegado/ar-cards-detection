@@ -2,7 +2,7 @@ name: cards-build
 
 on:
     push:
-        branches: [main, feature/exe]
+        branches: [main]
     workflow_dispatch:
 
 jobs:
