@@ -13,12 +13,22 @@ class CardMachine:
     def update(self, seen_id, now):
         just_activated = False
 
+        if (self.candidate_id is not None and
+                now - self.candidate_last_seen >= self.candidate_timeout):
+
+            self.candidate_id = None
+            self.candidate_last_seen = None
+            self.candidate_since = None
+
         if (seen_id is not None and
                 seen_id != self.active_id and
                 seen_id != self.candidate_id):
 
             self.candidate_id = seen_id          
             self.candidate_since = now
+
+        if seen_id is not None and seen_id == self.candidate_id:
+            self.candidate_last_seen = now
 
         if (self.candidate_id is not None and
                 seen_id == self.candidate_id and
