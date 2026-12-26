@@ -13,11 +13,11 @@ class CardMachine:
     def update(self, seen_id, now):
         just_activated = False
 
-        if (seen_id is not None and 
-                seen_id != self.active_id and 
+        if (seen_id is not None and
+                seen_id != self.active_id and
                 seen_id != self.candidate_id):
-            
-            self.active_id = seen_id
+
+            self.candidate_id = seen_id          
             self.candidate_since = now
 
         if (self.candidate_id is not None and
@@ -25,8 +25,8 @@ class CardMachine:
                 now - self.candidate_since >= self.confirm_time):
 
             self.active_id = self.candidate_id 
-            self.active_last_seen = now         
-            self.candidate_id = None           
+            self.active_last_seen = now
+            self.candidate_id = None
             self.candidate_since = None
             just_activated = True
 
