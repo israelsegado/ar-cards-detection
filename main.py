@@ -1,6 +1,5 @@
 import sys
 
-
 def main() -> None:
     if "--selftest" in sys.argv:
         from apps.curiosities.selftest import run
