@@ -10,3 +10,9 @@ class Window:
 
     def close(self):
         cv.destroyAllWindows()
+
+    def is_open(self) -> bool:
+        try:
+            return cv.getWindowProperty(self.title, cv.WND_PROP_VISIBLE) >= 1
+        except cv.error:
+            return False
