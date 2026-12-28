@@ -1,6 +1,5 @@
 import cv2 as cv
 
-
 class Window:
     def __init__(self, title="Curiosidades"):
         self.title = title

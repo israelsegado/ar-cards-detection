@@ -1,11 +1,9 @@
 import cv2 as cv
 import numpy as np
 
-
 def draw_marker(frame, corners, color=(0, 255, 0), thickness=2):
     points = np.array(corners).reshape(-1, 2).astype(int)
     cv.polylines(frame, [points], True, color, thickness)
-
 
 def overlay_panel(frame, panel):
     frame_h, frame_w = frame.shape[:2]
@@ -16,5 +14,4 @@ def overlay_panel(frame, panel):
     new_h = int(panel_h * scale)
     resized = cv.resize(panel, (new_w, new_h))
 
-    # pegado arriba a la derecha
     frame[:new_h, frame_w - new_w:] = resized
