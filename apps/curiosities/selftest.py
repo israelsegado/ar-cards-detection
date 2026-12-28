@@ -10,16 +10,15 @@ def check_imports() -> bool:
 def check_photo_load() -> bool:
     import json
     import cv2 as cv
-    from apps.shared.utils.paths import SAMPLE_PHOTOS_DIR
-    from apps.shared.utils.paths import SAMPLE_CONTENT_JSON
+    from apps.shared.utils.paths import PHOTOS_DIR, CONTENT_JSON
 
-    with open(SAMPLE_CONTENT_JSON, mode="r", encoding="utf-8") as f:
+    with open(CONTENT_JSON, mode="r", encoding="utf-8") as f:
         content = json.load(f)
 
     items = content["0"]["items"]
     for item in items:
         photo = item["photo"]
-        reading = cv.imread(str(SAMPLE_PHOTOS_DIR / photo))
+        reading = cv.imread(str(PHOTOS_DIR / photo))
         if reading is None:
             print(f"Cannot load photo: {photo}")
             return False
@@ -28,9 +27,9 @@ def check_photo_load() -> bool:
 
 def check_json() -> bool:
     import json
-    from apps.shared.utils.paths import SAMPLE_CONTENT_JSON
+    from apps.shared.utils.paths import CONTENT_JSON
 
-    with open(SAMPLE_CONTENT_JSON, mode='r', encoding='utf-8') as f:
+    with open(CONTENT_JSON, mode='r', encoding='utf-8') as f:
         content = json.load(f)
 
     entry = content["0"]
