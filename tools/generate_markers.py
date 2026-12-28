@@ -9,4 +9,4 @@ dictionary = cv.aruco.getPredefinedDictionary(cv.aruco.DICT_4X4_100)
 for marker_id in range(4):
     marker = cv.aruco.generateImageMarker(dictionary, marker_id, 400)
     card = np.pad(marker, 60, constant_values=255) 
-    cv.imwrite(str(SAMPLE_ARUCO_MARKERS_DIR / f"marker_{marker_id}.png"), card)
+    cv.imwrite(str(ARUCO_MARKERS_DIR / f"marker_{marker_id}.png"), card)
