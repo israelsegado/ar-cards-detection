@@ -16,7 +16,7 @@ def check_photo_load() -> bool:
     with open(SAMPLE_CONTENT_JSON, mode="r", encoding="utf-8") as f:
         content = json.load(f)
 
-    items = content["1"]["items"]
+    items = content["0"]["items"]
     for item in items:
         photo = item["photo"]
         reading = cv.imread(str(SAMPLE_PHOTOS_DIR / photo))
@@ -33,7 +33,7 @@ def check_json() -> bool:
     with open(SAMPLE_CONTENT_JSON, mode='r', encoding='utf-8') as f:
         content = json.load(f)
 
-    entry = content["1"]
+    entry = content["0"]
     category = entry["category"]
     items = entry["items"]
     if not entry:
