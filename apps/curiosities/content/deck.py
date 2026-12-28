@@ -7,11 +7,10 @@ class ContentDeck:
         self.last = {}
 
     def draw(self, card_id):
-        key = str(card_id)
-        if key not in self.content:
+        if card_id not in self.content:
             return None
 
-        items = self.content[key]["items"]
+        items = self.content[card_id]["items"]
         used = self.drawn.setdefault(card_id, set())
 
         if len(items) == len(used):

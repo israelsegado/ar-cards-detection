@@ -5,11 +5,14 @@ class MarkerDetector:
         aruco_dict = cv.aruco.getPredefinedDictionary(dictionary)
         self.detector = cv.aruco.ArucoDetector(aruco_dict)
 
-    def detect(self, frame):
-        corners, ids, rejected = self.detector.detectMarkers(frame)
+    def detect_marker(self, frame):
+        corners, ids, _ = self.detector.detectMarkers(frame)
 
         if ids is None or len(ids) == 0:
-            return None
+            return None, None
 
         best = max(range(len(corners)), key=lambda i: cv.contourArea(corners[i]))
-        return int(ids.flatten()[best])
+        return int(ids.flatten()[best]), corners[best]
+
+    def detect(self, frame):
+        return self.detect_marker(frame)[0]
