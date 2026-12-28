@@ -23,7 +23,7 @@ jobs:
 
             - name: Copy sample data
               shell: bash
-              run: cp -r sample_data dist/cards/
+              run: cp -r data dist/cards/
 
             - name: Selftest
               shell: bash
