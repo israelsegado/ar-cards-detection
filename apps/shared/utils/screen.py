@@ -7,7 +7,7 @@ def screen_size() -> tuple[int, int]:
         import ctypes
 
         user32 = ctypes.windll.user32
-        user32.SetProcessDPIAware()  # evita el borroso por el escalado de Windows
+        user32.SetProcessDPIAware()
         return user32.GetSystemMetrics(0), user32.GetSystemMetrics(1)
 
     return DEV_SIZE
