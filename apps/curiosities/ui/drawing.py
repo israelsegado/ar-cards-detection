@@ -5,13 +5,16 @@ def draw_marker(frame, corners, color=(0, 255, 0), thickness=2):
     points = np.array(corners).reshape(-1, 2).astype(int)
     cv.polylines(frame, [points], True, color, thickness)
 
-def overlay_panel(frame, panel):
-    frame_h, frame_w = frame.shape[:2]
-    panel_h, panel_w = panel.shape[:2]
+def compose(frame, panel, size):
+    width, height = size
+    canvas = np.full((height, width, 3), (230, 244, 250), np.uint8)  # crema en BGR
+    area = width - (panel.shape[1] if panel is not None else 0)
 
-    scale = min(frame_h / panel_h, frame_w / panel_w)
-    new_w = int(panel_w * scale)
-    new_h = int(panel_h * scale)
-    resized = cv.resize(panel, (new_w, new_h))
+    scale = min(area / frame.shape[1], height / frame.shape[0])
+    w, h = int(frame.shape[1] * scale), int(frame.shape[0] * scale)
+    x, y = (area - w) // 2, (height - h) // 2
+    canvas[y:y + h, x:x + w] = cv.resize(frame, (w, h))
 
-    frame[:new_h, frame_w - new_w:] = resized
+    if panel is not None:
+        canvas[:, area:] = panel
+    return canvas

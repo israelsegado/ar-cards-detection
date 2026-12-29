@@ -5,7 +5,7 @@ from functools import cache
 from apps.curiosities.content.deck import ContentDeck
 from apps.curiosities.content.loader import ContentError, load_content
 from apps.curiosities.state.machine import CardMachine
-from apps.curiosities.ui.drawing import draw_marker, overlay_panel
+from apps.curiosities.ui.drawing import draw_marker, compose
 from apps.curiosities.ui.panels import render_panel
 from apps.shared.detection.aruco import MarkerDetector
 from apps.shared.detection.camera import Camera
@@ -51,6 +51,7 @@ def run(window) -> str:
                         item["fact"],
                         PHOTOS_DIR / item["photo"],
                         FONT_PATH,
+                        (window.size[0] * 38 // 100, window.size[1])
                     )
 
             if active is None:
@@ -59,10 +60,8 @@ def run(window) -> str:
             if corners is not None:
                 draw_marker(frame, corners)
 
-            if panel is not None:
-                overlay_panel(frame, panel)
-
-            key = window.show(frame)
+            key = window.show(compose(frame, panel, window.size))
+            
             if key == KEY_ESC:
                 return "menu"
             if key == ord("q") or not window.is_open():
