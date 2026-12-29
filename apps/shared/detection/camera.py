@@ -6,6 +6,8 @@ class Camera:
     def __init__(self, index: int=0):
         backend = cv.CAP_DSHOW if sys.platform.startswith("win") else cv.CAP_ANY
         self._cap = cv.VideoCapture(index, backend)
+        self._cap.set(cv.CAP_PROP_FRAME_WIDTH, 1280)
+        self._cap.set(cv.CAP_PROP_FRAME_HEIGHT, 720)
 
         if not self._cap.isOpened():
             raise RuntimeError(f"Camera with index {index} could not be opened.")
