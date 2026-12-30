@@ -15,6 +15,8 @@ AUDIO_DIR = DATA_DIR / "audio"
 FONTS_DIR = DATA_DIR / "fonts"
 CONTENT_JSON = DATA_DIR / "content.json"
 ARUCO_MARKERS_DIR = DATA_DIR / "markers"
+MODELS_DIR = DATA_DIR / "models"
+MODELS_JSON = DATA_DIR / "models.json"
 
 SAMPLE_DATA_DIR = PROJECT_ROOT / "sample_data"
 SAMPLE_PHOTOS_DIR = SAMPLE_DATA_DIR / "photos"

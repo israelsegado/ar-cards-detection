@@ -16,3 +16,10 @@ class MarkerDetector:
 
     def detect(self, frame):
         return self.detect_marker(frame)[0]
+
+    def detect_all(self, frame):
+        corners, ids, _ = self.detector.detectMarkers(frame)
+        if ids is None:
+            return []
+        return [(int(i), c.reshape(4, 2))
+                for i, c in zip(ids.flatten(), corners)]

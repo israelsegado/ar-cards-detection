@@ -2,7 +2,7 @@ name: cards-build
 
 on:
     push:
-        branches: [main]
+        branches: [main, features/3d-models-app]
     workflow_dispatch:
 
 jobs:
