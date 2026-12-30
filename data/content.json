@@ -9,7 +9,7 @@
     "1": {
         "category": "poetry",
         "items": [
-            {"title": "gold", "photo": "gold.png", "fact": "example fact of gold"},
+            {"title": "god", "photo": "gold.png", "fact": "example fact of gold"},
             {"title": "silver", "photo": "silver.png", "fact": "example fact of silver"}
         ]
     }
