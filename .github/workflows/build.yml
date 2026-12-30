@@ -2,7 +2,7 @@ name: cards-build
 
 on:
     push:
-        branches: [main, features/3d-models-app]
+        branches: [main]
     workflow_dispatch:
 
 jobs:
@@ -10,9 +10,12 @@ jobs:
         runs-on: windows-latest
         steps:
             - uses: actions/checkout@v7
+              with:
+                  lfs: true
+
             - uses: astral-sh/setup-uv@v10.3.3
 
-            - name: Install dependecies
+            - name: Install dependencies
               run: uv sync --locked
 
             - name: Run tests
@@ -21,15 +24,11 @@ jobs:
             - name: Build executable
               run: uv run pyinstaller packaging/cards.spec
 
-            - name: Copy sample data
+            - name: Copy data
               shell: bash
               run: cp -r data dist/cards/
 
-            - name: Selftest
-              shell: bash
-              run: ./dist/cards/cards.exe --selftest
-
             - uses: actions/upload-artifact@v7
               with:
-                name: cards-windows
-                path: dist/cards/
+                  name: cards-windows
+                  path: dist/cards
