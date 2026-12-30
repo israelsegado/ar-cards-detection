@@ -2,6 +2,13 @@
     "0": {
         "category": "rocks",
         "items": [
+            {"title": "gold", "photo": "gold.png", "fact": "This will be a very long text: El otro dia no se que hice, estaba en la mina y de repente lo que pasó fue que hice lo que me dijeron."},
+            {"title": "silver", "photo": "silver.png", "fact": "example fact of silver"}
+        ]
+    },
+    "1": {
+        "category": "poetry",
+        "items": [
             {"title": "gold", "photo": "gold.png", "fact": "example fact of gold"},
             {"title": "silver", "photo": "silver.png", "fact": "example fact of silver"}
         ]
